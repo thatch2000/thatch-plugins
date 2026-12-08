@@ -11,6 +11,102 @@
       "security.gardener.cloud"
     ]
   },
-  "versions": [],
-  "suggestion": "This cluster is a Gardener garden. The Gardener plugin knows its projects and shoots — install it?"
+  "versions": [
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/MalteJ/thatch-plugin-gardener/releases/download/v0.1.0/maltej.gardener-0.1.0.thatch",
+      "sha256": "c1e121febdff8e29c172cb108cc30955b1b40fb62e1e23d2dc99ec3e871a69c4",
+      "engines": {
+        "thatch": ">=0.4.0"
+      },
+      "permissions": {
+        "kube": [
+          {
+            "group": "core.gardener.cloud",
+            "resources": [
+              "shoots"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "create",
+              "patch",
+              "delete"
+            ]
+          },
+          {
+            "group": "core.gardener.cloud",
+            "resources": [
+              "shoots/viewerkubeconfig",
+              "shoots/adminkubeconfig"
+            ],
+            "verbs": [
+              "create"
+            ]
+          },
+          {
+            "group": "core.gardener.cloud",
+            "resources": [
+              "projects",
+              "cloudprofiles",
+              "namespacedcloudprofiles",
+              "seeds",
+              "secretbindings",
+              "quotas",
+              "exposureclasses",
+              "controllerregistrations"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "security.gardener.cloud",
+            "resources": [
+              "credentialsbindings",
+              "workloadidentities"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "events"
+            ],
+            "verbs": [
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "namespaces",
+              "serviceaccounts"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          }
+        ],
+        "contexts": {
+          "link": [
+            "/apis/core.gardener.cloud/v1beta1/namespaces/*/shoots/*/viewerkubeconfig",
+            "/apis/core.gardener.cloud/v1beta1/namespaces/*/shoots/*/adminkubeconfig"
+          ],
+          "why": "Open a shoot in Thatch as a context of its own: Thatch asks Gardener for a short-lived viewer or admin kubeconfig through your garden context, whenever it needs one, and keeps only that recipe."
+        }
+      }
+    }
+  ],
+  "suggestion": "This cluster is a Gardener garden. The Gardener plugin knows its projects and shoots \u2014 install it?"
 }
