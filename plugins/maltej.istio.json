@@ -12,6 +12,190 @@
       "telemetry.istio.io"
     ]
   },
-  "versions": [],
-  "suggestion": "This cluster runs Istio. The Istio plugin knows its mesh, its proxies and its traffic — install it?"
+  "versions": [
+    {
+      "version": "0.1.0",
+      "url": "https://github.com/MalteJ/thatch-plugin-istio/releases/download/v0.1.0/maltej.istio-0.1.0.thatch",
+      "sha256": "428aee7de88d23c9d259a027bccd3403d4961a965643ff82214041ce045cb358",
+      "engines": {
+        "thatch": ">=0.4.0"
+      },
+      "permissions": {
+        "kube": [
+          {
+            "group": "networking.istio.io",
+            "resources": [
+              "virtualservices",
+              "destinationrules"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "create",
+              "patch",
+              "delete"
+            ]
+          },
+          {
+            "group": "networking.istio.io",
+            "resources": [
+              "gateways",
+              "serviceentries",
+              "sidecars",
+              "workloadentries",
+              "envoyfilters"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "security.istio.io",
+            "resources": [
+              "peerauthentications",
+              "authorizationpolicies"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "create",
+              "patch"
+            ]
+          },
+          {
+            "group": "security.istio.io",
+            "resources": [
+              "requestauthentications"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "telemetry.istio.io",
+            "resources": [
+              "telemetries"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "gateway.networking.k8s.io",
+            "resources": [
+              "httproutes"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "create"
+            ]
+          },
+          {
+            "group": "gateway.networking.k8s.io",
+            "resources": [
+              "gateways",
+              "gatewayclasses",
+              "grpcroutes"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "namespaces",
+              "services"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "patch"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "pods",
+              "serviceaccounts",
+              "events"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "pods/proxy",
+              "services/proxy"
+            ],
+            "verbs": [
+              "get"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "configmaps"
+            ],
+            "verbs": [
+              "get"
+            ]
+          },
+          {
+            "group": "apps",
+            "resources": [
+              "deployments",
+              "statefulsets",
+              "daemonsets"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "patch"
+            ]
+          },
+          {
+            "group": "apps",
+            "resources": [
+              "replicasets"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "admissionregistration.k8s.io",
+            "resources": [
+              "mutatingwebhookconfigurations"
+            ],
+            "verbs": [
+              "get",
+              "list"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "suggestion": "This cluster runs Istio. The Istio plugin knows its mesh, its proxies and its traffic \u2014 install it?"
 }
