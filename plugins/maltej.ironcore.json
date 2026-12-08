@@ -1,0 +1,19 @@
+{
+  "id": "maltej.ironcore",
+  "name": "IronCore",
+  "publisher": "maltej",
+  "description": "IronCore as IronCore means it: machines with their power, disks, interfaces and public IPs; volumes, networks, load balancers, NAT gateways, firewalls, prefixes and buckets; what needs attention; actions to power on, power off, restart, resize, attach, detach, assign a public IP and delete; and flows to create a VM, a network and a bucket.",
+  "repository": "https://github.com/MalteJ/thatch-plugin-ironcore",
+  "license": "Apache-2.0",
+  "activation": {
+    "apiGroups": [
+      "compute.ironcore.dev",
+      "storage.ironcore.dev",
+      "networking.ironcore.dev",
+      "ipam.ironcore.dev",
+      "core.ironcore.dev"
+    ]
+  },
+  "versions": [],
+  "suggestion": "This cluster serves IronCore. The IronCore plugin knows its machines, volumes and networks — install it?"
+}
