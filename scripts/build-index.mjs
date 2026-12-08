@@ -49,11 +49,13 @@ for (const { file, value: e } of await readJSON('plugins')) {
   for (const k of ['name', 'description', 'repository', 'license']) need(typeof e[k] === 'string' && e[k], file, `${k} is missing`);
   need(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(e.repository), file, 'repository must be a GitHub repository URL');
   need(Array.isArray(e.activation?.apiGroups), file, 'activation.apiGroups must be a list');
+  need(e.suggestion === undefined || (typeof e.suggestion === 'string' && e.suggestion.length <= 200), file, 'suggestion must be a short text');
   need(Array.isArray(e.versions), file, 'versions must be a list');
   for (const v of e.versions) {
     need(SEMVER.test(v.version || ''), file, `version ${v.version} is not semver`);
     need(/^https:\/\//.test(v.url || ''), file, `version ${v.version}: url must be https`);
     need(SHA256.test(v.sha256 || ''), file, `version ${v.version}: sha256 must be 64 hex digits`);
+    need(v.engines === undefined || typeof v.engines?.thatch === 'string', file, `version ${v.version}: engines.thatch must be a range`);
   }
   plugins.push({ ...e, publisher: publishers.get(pub) });
 }

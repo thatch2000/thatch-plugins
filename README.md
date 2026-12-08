@@ -16,8 +16,10 @@ actions ([ADR 0008](https://github.com/MalteJ/thatch/blob/main/docs/adr/0008-a-p
 ## Layout
 
 ```
-plugins/<publisher>.<name>.json   one entry per plugin: what it is, and each
-                                  version's package URL, SHA-256, permissions
+plugins/<publisher>.<name>.json   one entry per plugin: what it is, the
+                                  suggestion Thatch shows where a cluster serves its
+                                  activation groups, and each version's package URL,
+                                  SHA-256, engines.thatch and permissions
 publishers/<publisher>.json       a publisher: name, GitHub account, and the
                                   ed25519 (minisign) key its packages are signed with
 schema/                           JSON schemas of the entries and of a plugin's manifest
