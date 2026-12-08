@@ -2,7 +2,7 @@
   "id": "maltej.gardener",
   "name": "Gardener",
   "publisher": "maltej",
-  "description": "Gardener as Gardener means it: projects and their shoots by state, with what needs attention; a shoot's health, last operation, workers, maintenance, hibernation, extensions and networking; guided actions to hibernate, wake up, reconcile, retry, rotate credentials, change the maintenance window, update Kubernetes and delete; flows to create and to upgrade a cluster.",
+  "description": "Gardener as Gardener means it: projects and their shoots by state, with what needs attention; a shoot's health, last operation, workers, maintenance, hibernation, extensions and networking; open a shoot in Thatch as a viewer or admin; guided actions to hibernate, wake up, reconcile, retry, rotate credentials, change the maintenance window, update Kubernetes and delete; flows to create and to upgrade a cluster.",
   "repository": "https://github.com/MalteJ/thatch-plugin-gardener",
   "license": "Apache-2.0",
   "activation": {
