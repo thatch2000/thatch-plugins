@@ -219,6 +219,124 @@
           }
         ]
       }
+    },
+    {
+      "version": "0.3.1",
+      "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.3.1/maltej.feos-0.3.1.thatch",
+      "sha256": "cca99c312bdbab501110815fa84524894708024efcf3e830071f8eccc4b83d46",
+      "engines": {
+        "thatch": ">=0.3.0"
+      },
+      "permissions": {
+        "kube": [
+          {
+            "group": "sandbox.feos.neonephos.org",
+            "resources": [
+              "sandboxes"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "create",
+              "patch",
+              "delete"
+            ]
+          },
+          {
+            "group": "sandbox.feos.neonephos.org",
+            "resources": [
+              "sandboxtemplates",
+              "sandboxnodes",
+              "httpcredentials"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "sandbox.gardener.cloud",
+            "resources": [
+              "*"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "events"
+            ],
+            "verbs": [
+              "list",
+              "watch"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "secrets"
+            ],
+            "verbs": [
+              "list",
+              "watch"
+            ],
+            "metadataOnly": true
+          },
+          {
+            "group": "",
+            "resources": [
+              "namespaces",
+              "serviceaccounts"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "create"
+            ]
+          },
+          {
+            "group": "rbac.authorization.k8s.io",
+            "resources": [
+              "rolebindings"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "watch",
+              "create"
+            ]
+          },
+          {
+            "group": "",
+            "resources": [
+              "serviceaccounts/token"
+            ],
+            "verbs": [
+              "create"
+            ]
+          }
+        ],
+        "serviceAccountTokens": [
+          {
+            "audiences": [],
+            "maxSeconds": 7776000,
+            "why": "a kubeconfig for an agent, at the end of Set up a namespace for sandboxes"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "feos",
+          "path": "skills/feos"
+        }
+      ]
     }
   ],
   "suggestion": "This cluster runs FeOS sandboxes. The FeOS plugin knows them \u2014 install it?"
