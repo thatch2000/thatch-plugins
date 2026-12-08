@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: Malte Janduda
+# SPDX-License-Identifier: Apache-2.0
+#
+# The marketplace's index (ADR 0010 of Thatch). A pull request is checked:
+# its entries must build into an index. A push to main builds index.json
+# and publishes it on Pages, at https://maltej.github.io/thatch-plugins/index.json,
+# where Thatch and Thatch's site read it. GitHub Pages answers any origin
+# (Access-Control-Allow-Origin: *), so a page elsewhere may fetch it.
+
+name: Index
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: index-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/build-index.mjs site
+      - name: A page for people who open the address
+        run: |
+          cat > site/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><title>Thatch plugins</title>
+          <p>The index of <a href="https://github.com/MalteJ/thatch-plugins">Thatch's plugins</a>: <a href="index.json">index.json</a>.
+          Browse them on <a href="https://maltej.github.io/thatch/#plugins">Thatch's site</a>.</p>
+          HTML
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

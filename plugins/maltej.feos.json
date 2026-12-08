@@ -5,6 +5,11 @@
   "description": "FeOS sandboxes as FeOS means them: tenants, sandboxes, templates and credentials, with guided actions to create, pause, hibernate and wake.",
   "repository": "https://github.com/MalteJ/thatch-plugin-feos",
   "license": "Apache-2.0",
-  "activation": { "apiGroups": ["sandbox.gardener.cloud"] },
+  "activation": {
+    "apiGroups": [
+      "sandbox.feos.neonephos.org",
+      "sandbox.gardener.cloud"
+    ]
+  },
   "versions": []
 }
