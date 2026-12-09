@@ -20,6 +20,9 @@ plugins/<publisher>.<name>.json   one entry per plugin: what it is, the
                                   suggestion Thatch shows where a cluster serves its
                                   activation groups, and each version's package URL,
                                   SHA-256, engines.thatch and permissions
+icons/<publisher>.<name>.svg      a plugin's icon, named in its entry ("icon"), held
+                                  as text in the index: at most 64 KB, no script,
+                                  event handler or link (Thatch 0.4.3 and later)
 publishers/<publisher>.json       a publisher: name, GitHub account, and the
                                   ed25519 (minisign) key its packages are signed with
 schema/                           JSON schemas of the entries and of a plugin's manifest
@@ -39,4 +42,7 @@ version. A maintainer reviews and merges.
 ## Licence
 
 The catalogue is under the Apache License 2.0 (see [LICENSE](LICENSE)).
-Each plugin has its own licence, named in its entry.
+Each plugin has its own licence, named in its entry. An icon is its
+project's: `icons/maltej.gardener.svg` is the Gardener project's logo
+(Copyright Contributors to the Gardener project, Apache-2.0), shown to
+say what the plugin is for.

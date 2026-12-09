@@ -9,6 +9,10 @@
 // never reaches the index. Signing the index comes with the app's
 // marketplace; until then the index is unsigned.
 //
+// An entry's icon is icons/<id>.svg, which the index holds as text, for
+// Thatch 0.4.3 and later to show as an image: at most 64 KB, an SVG with
+// nothing that runs or loads.
+//
 //   node scripts/build-index.mjs [outDir]
 
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -57,7 +61,15 @@ for (const { file, value: e } of await readJSON('plugins')) {
     need(SHA256.test(v.sha256 || ''), file, `version ${v.version}: sha256 must be 64 hex digits`);
     need(v.engines === undefined || typeof v.engines?.thatch === 'string', file, `version ${v.version}: engines.thatch must be a range`);
   }
-  plugins.push({ ...e, publisher: publishers.get(pub) });
+  let icon;
+  if (e.icon !== undefined) {
+    need(e.icon === `icons/${e.id}.svg`, file, `icon must be icons/${e.id}.svg`);
+    icon = await readFile(join(root, e.icon), 'utf8');
+    need(icon.length <= 64 * 1024, e.icon, 'must be at most 64 KB');
+    need(/<svg[\s>]/.test(icon), e.icon, 'is not an SVG');
+    need(!/<script|<foreignObject|\son[a-z]+\s*=|(?:xlink:)?href\s*=\s*["'](?!#)/i.test(icon), e.icon, 'must have no script, event handler or link');
+  }
+  plugins.push({ ...e, publisher: publishers.get(pub), ...(icon ? { icon } : {}) });
 }
 
 const index = { schema: 1, generated: new Date().toISOString(), signed: false, plugins };
