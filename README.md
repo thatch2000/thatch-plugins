@@ -1,15 +1,15 @@
 # Thatch plugins
 
-The marketplace of [Thatch](https://github.com/MalteJ/thatch), the desktop
+The marketplace of [Thatch](https://github.com/thatch2000/thatch), the desktop
 app for Kubernetes: a catalogue of plugins, reviewed by pull request, and
 built into a signed index that Thatch reads
-([ADR 0010](https://github.com/MalteJ/thatch/blob/main/docs/adr/0010-plugins-are-found-in-a-marketplace.md)).
+([ADR 0010](https://github.com/thatch2000/thatch/blob/main/docs/adr/0010-plugins-are-found-in-a-marketplace.md)).
 
 Every plugin lives in a repository of its own (`thatch-plugin-<name>` by
 convention) and releases its package there; this catalogue only points to
 it. A plugin brings an application's meaning into Thatch: its perspective in
 the sidebar, pages for its kinds, status rules, relations, and guided
-actions ([ADR 0008](https://github.com/MalteJ/thatch/blob/main/docs/adr/0008-a-plugin-brings-an-applications-meaning.md)).
+actions ([ADR 0008](https://github.com/thatch2000/thatch/blob/main/docs/adr/0008-a-plugin-brings-an-applications-meaning.md)).
 
 **Status:** the format is being designed; nothing is published yet.
 
@@ -27,7 +27,7 @@ schema/                           JSON schemas of the entries and of a plugin's 
 
 On every merge to `main`, CI builds `index.json` from all entries, signs
 it with the marketplace's key (`index.json.minisig`) and publishes it at
-`https://maltej.github.io/thatch-plugins/index.json`.
+`https://thatch2000.github.io/thatch-plugins/index.json`.
 
 ## Adding a plugin or a version
 

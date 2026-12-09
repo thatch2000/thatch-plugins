@@ -3,7 +3,7 @@
   "name": "Gardener",
   "publisher": "maltej",
   "description": "Gardener as Gardener means it: projects and their shoots by state, with what needs attention; a shoot's health, last operation, workers, maintenance, hibernation, extensions and networking; open a shoot in Thatch as a viewer or admin; guided actions to hibernate, wake up, reconcile, retry, rotate credentials, change the maintenance window, update Kubernetes and delete; flows to create and to upgrade a cluster.",
-  "repository": "https://github.com/MalteJ/thatch-plugin-gardener",
+  "repository": "https://github.com/thatch2000/thatch-plugin-gardener",
   "license": "Apache-2.0",
   "activation": {
     "apiGroups": [
@@ -14,7 +14,7 @@
   "versions": [
     {
       "version": "0.1.0",
-      "url": "https://github.com/MalteJ/thatch-plugin-gardener/releases/download/v0.1.0/maltej.gardener-0.1.0.thatch",
+      "url": "https://github.com/thatch2000/thatch-plugin-gardener/releases/download/v0.1.0/maltej.gardener-0.1.0.thatch",
       "sha256": "c1e121febdff8e29c172cb108cc30955b1b40fb62e1e23d2dc99ec3e871a69c4",
       "engines": {
         "thatch": ">=0.4.0"
@@ -109,7 +109,7 @@
     },
     {
       "version": "0.1.1",
-      "url": "https://github.com/MalteJ/thatch-plugin-gardener/releases/download/v0.1.1/maltej.gardener-0.1.1.thatch",
+      "url": "https://github.com/thatch2000/thatch-plugin-gardener/releases/download/v0.1.1/maltej.gardener-0.1.1.thatch",
       "sha256": "61d5ddac4ec327dadab4cc46a778f66928195c74ffb519712791be9b4077d21a",
       "engines": {
         "thatch": ">=0.4.0"

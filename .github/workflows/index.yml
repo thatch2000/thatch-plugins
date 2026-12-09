@@ -3,7 +3,7 @@
 #
 # The marketplace's index (ADR 0010 of Thatch). A pull request is checked:
 # its entries must build into an index. A push to main builds index.json
-# and publishes it on Pages, at https://maltej.github.io/thatch-plugins/index.json,
+# and publishes it on Pages, at https://thatch2000.github.io/thatch-plugins/index.json,
 # where Thatch and Thatch's site read it. GitHub Pages answers any origin
 # (Access-Control-Allow-Origin: *), so a page elsewhere may fetch it.
 
@@ -36,8 +36,8 @@ jobs:
         run: |
           cat > site/index.html <<'HTML'
           <!doctype html><meta charset="utf-8"><title>Thatch plugins</title>
-          <p>The index of <a href="https://github.com/MalteJ/thatch-plugins">Thatch's plugins</a>: <a href="index.json">index.json</a>.
-          Browse them on <a href="https://maltej.github.io/thatch/#plugins">Thatch's site</a>.</p>
+          <p>The index of <a href="https://github.com/thatch2000/thatch-plugins">Thatch's plugins</a>: <a href="index.json">index.json</a>.
+          Browse them on <a href="https://thatch2000.de/#plugins">Thatch's site</a>.</p>
           HTML
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

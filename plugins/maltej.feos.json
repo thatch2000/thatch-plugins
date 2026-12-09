@@ -3,7 +3,7 @@
   "name": "FeOS",
   "publisher": "maltej",
   "description": "FeOS sandboxes as FeOS means them, in a perspective of their own: an overview per namespace, sandboxes, templates, agents, credentials and nodes; idle times and each sandbox's life on a timeline; guided flows to set up a namespace for sandboxes and to run a sandbox from a template.",
-  "repository": "https://github.com/MalteJ/thatch-plugin-feos",
+  "repository": "https://github.com/thatch2000/thatch-plugin-feos",
   "license": "Apache-2.0",
   "activation": {
     "apiGroups": [
@@ -14,7 +14,7 @@
   "versions": [
     {
       "version": "0.2.0",
-      "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.2.0/maltej.feos-0.2.0.thatch",
+      "url": "https://github.com/thatch2000/thatch-plugin-feos/releases/download/v0.2.0/maltej.feos-0.2.0.thatch",
       "sha256": "3ce4c3baed7825189e8f1b9a1f7e509b56ed042a3fca9bb07bfb17d77db6c250",
       "engines": {
         "thatch": ">=0.1.2"
@@ -110,7 +110,7 @@
     },
     {
       "version": "0.3.0",
-      "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.3.0/maltej.feos-0.3.0.thatch",
+      "url": "https://github.com/thatch2000/thatch-plugin-feos/releases/download/v0.3.0/maltej.feos-0.3.0.thatch",
       "sha256": "88823b2f756729cc48a51c58d877806a8ae6dc68b1345311fc7bc714028c4b31",
       "engines": {
         "thatch": ">=0.3.0"
@@ -222,7 +222,7 @@
     },
     {
       "version": "0.3.1",
-      "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.3.1/maltej.feos-0.3.1.thatch",
+      "url": "https://github.com/thatch2000/thatch-plugin-feos/releases/download/v0.3.1/maltej.feos-0.3.1.thatch",
       "sha256": "cca99c312bdbab501110815fa84524894708024efcf3e830071f8eccc4b83d46",
       "engines": {
         "thatch": ">=0.3.0"
